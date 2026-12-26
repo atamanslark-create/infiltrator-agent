@@ -1,0 +1,13 @@
+[Unit]
+Description=Recover interrupted Infiltrator server update
+Before=infiltrator.service
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/infiltrator-maintenance/.venv/bin/python /opt/infiltrator-maintenance/server-patch.py --recover --boot
+RemainAfterExit=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
